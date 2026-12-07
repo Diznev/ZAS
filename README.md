@@ -1,4 +1,4 @@
-# ZAS v5.3
+# ZAS v5.4
 
 **ZAS** is a desktop application for **authorized** vulnerability research and exploitation (internal red team, lab ranges, engagements with written scope).
 
@@ -8,7 +8,7 @@ This package is the **runtime distribution**: GUI, exploit modules, and helper l
 
 > **This project is under active development.** See [Status and known limitations](#status-and-known-limitations) before relying on it — not everything here has been exercised against a live vulnerable target.
 
-![ZAS v5.3 desktop interface](docs/zas_gui_screenshot.png)
+![ZAS v5.4 desktop interface](docs/zas_gui_screenshot.png)
 
 ---
 
@@ -27,11 +27,11 @@ ZAS/
                                # reverse-shell payloads and listener
 ```
 
-**Included:** 90 modules (88 backed by a CVE, 2 post-exploitation helpers), shell session manager, reverse-shell listener and payload generator, reporting, optional advanced features (fingerprint, WAF, notifications).
+**Included:** 100 modules (98 backed by a CVE, 2 post-exploitation helpers), shell session manager, reverse-shell listener and payload generator, reporting, optional advanced features (fingerprint, WAF, notifications).
 
 Every exploit module is backed by a real, publicly disclosed PoC. See [CHANGELOG.md](CHANGELOG.md) for the source behind each one.
 
-Langflow's thirteen RCE chains are served by a single module,
+Langflow's 13 RCE chains are served by a single module,
 `other_langflow_rce`, which reads the target version and runs only the
 chains that apply to it. The per-CVE implementations live in `_lf_*`
 siblings that the GUI loader skips.
@@ -121,7 +121,7 @@ retain their original text.
 |------|---------|
 | **Top bar** | Target, mode (Exploit), START / PAUSE / STOP, scan settings |
 | **Left menu** | Modules, Exploit, **Advanced** (options, Shodan search and notifications), Shells, **Listener**, **Compare reports**, **Target history**, **CVE candidates** |
-| **Main** | Module table (search, filters, severity badges, `?` details) |
+| **Main** | Module table (search, filters, severity badges, `?` details, new modules v5.4) |
 | **Right** | Output log + export buttons |
 
 ---
@@ -156,7 +156,7 @@ Only two modules have been exercised end-to-end against a target that was actual
 
 ### Modules that can never report success
 
-Two modules always return `ok=False`, and that is deliberate:
+Three modules always return `ok=False`, and that is deliberate:
 
 - **`other_netscaler_preauth_rce`** (CVE-2026-88771) — no public PoC has a synchronous verification channel. The upstream waits up to 24 hours for an agent to connect and delivers via reverse shell. The module plants the stage and reports honestly; you must confirm out-of-band.
 - **`other_langflow_93674_cmdinj`** (CVE-2026-93674) — blind command injection upstream. Same situation.
@@ -192,7 +192,7 @@ Custom headers set in the Exploit panel are applied to **every** session the too
 
 ### CVE attribution
 
-All CVE IDs present were checked against NVD at the time of writing. Two modules carry CVEs from outside 2026 and say so: `other_struts_actionmapper_rce` is CVE-2013-2251, `other_vbulletin_adtemplate_rce` is CVE-2025-48827/48828. Some public PoCs predate their CVE assignment, so a module's CVE may be newer or older than the research it ports.
+All CVE IDs present were checked against NVD at the time of writing. Three modules carry CVEs from outside 2026 and say so: `other_struts_actionmapper_rce` is CVE-2013-2251, `other_vbulletin_adtemplate_rce` is CVE-2025-48827/48828, and `wp_session_upload_progress_rce` is CVE-2026-109618. Some public PoCs predate their CVE assignment, so a module's CVE may be newer or older than the research it ports.
 
 ### Known incomplete modules
 
