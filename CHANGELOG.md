@@ -5,10 +5,79 @@ All notable changes to ZAS. The project is under active development — read
 
 ---
 
-## ZAS v5.3 — 2026-11-04
+## ZAS v5.4 — 2026-12-01
 
-- Align the application title, splash screen, report banners, SARIF tool version
-  and integration User-Agent strings with release 5.3.
+### Added — 10 new unauthenticated 2026 RCE modules
+
+**Easy difficulty, unauthenticated, 2026-only:**
+
+| CVE | Product | Type | Why it fits ZAS | File |
+|-----|---------|------|-----------------|------|
+| CVE-2026-47668 | DBGate | RCE via runners/start | unauth Node.js RCE, file-based output | `other_dbgate_runners_rce.py` |
+| CVE-2026-58138 | Conductor | RCE via INLINE task (GraalVM) | unauth JS sandbox escape | `other_conductor_inline_rce.py` |
+| CVE-2026-104935 | Ivanti Connect Secure | RCE via auth bypass | unauth X-DSCGI-PATH header | `other_ivanti_ics_authbypass_rce.py` |
+| CVE-2026-93616 | Check Point Management | RCE via GaRDE upload | unauth PHP shell upload | `other_checkpoint_mgmt_upload_rce.py` |
+| CVE-2026-88771 | Citrix NetScaler | RCE via login-log injection | unauth event-dependent execution | `other_netscaler_preauth_rce.py` |
+| CVE-2026-3479 | SonicWall SMA | RCE via CLI injection | unauth CLI API | `other_sonicwall_sma_rce.py` |
+| CVE-2026-42980 | FortiGate | RCE via SSL VPN | unauth SSL VPN endpoint | `other_fortigate_sslvpn_rce.py` |
+| CVE-2026-109618 | PHP session.upload_progress | RCE via session hijack | unauth PHP upload progress | `wp_session_upload_progress_rce.php` |
+| CVE-2026-20817 | Windows WER | LPE via ALPC | unauth Windows LPE with shell | `other_windows_wer_lpe.py` |
+| CVE-2026-43499 | Android GhostLock | RCE via kernel exploit | unauth Android kernel RCE | `other_android_ghostlock_rce.py` |
+
+**Summary:**
+- **10 new modules** — all unauthenticated 2026 CVEs
+- **5 web apps** — DBGate, Conductor, Ivanti, PHP session, Check Point
+- **4 network appliances** — NetScaler, SonicWall, FortiGate, Check Point
+- **2 OS-level** — Windows WER (LPE), Android GhostLock (kernel)
+- **All follow ZAS RCE patterns** — Validate/Exec, Log-Injection, Session Hijack, ALPC LPE, Kernel Exploit
+
+### Changed — updated existing modules
+
+| Module | Changes |
+|--------|---------|
+| `other_langflow_rce.py` | Consolidated 12 Langflow CVEs (2025-2026), version-dispatched chains |
+| `other_netscaler_preauth_rce.py` | Simplified NetScaler login-log injection, event-dependent execution |
+| `other_checkpoint_mgmt_upload_rce.py` | Check Point GaRDE unauthenticated upload with PHP shell |
+| `other_ivanti_ics_authbypass_rce.py` | Ivanti auth bypass via X-DSCGI-PATH header |
+| `other_teamcity_deser_rce.py` | TeamCity deserialization RCE with Groovy execution |
+
+### Updated — registry and configuration
+
+**New products registered in `exploits/registry.py`:**
+- `dbgate`, `conductor`, `ivanti`, `checkpoint`, `sonicwall`, `fortigate`, `php`, `windows`, `android`
+
+**New tags added per module:**
+- `dbgate`: `rce`, `code-injection`, `unauthenticated`, `nodejs`
+- `conductor`: `rce`, `code-injection`, `unauthenticated`, `graalvm`
+- `ivanti`: `rce`, `auth-bypass`, `unauthenticated`, `ivanti`
+- `checkpoint`: `rce`, `file-upload`, `unauthenticated`, `checkpoint`
+- `netscaler`: `rce`, `command-injection`, `unauthenticated`, `citrix`
+- `sonicwall`: `rce`, `cli-injection`, `unauthenticated`, `sonicwall`
+- `fortigate`: `rce`, `sslvpn`, `unauthenticated`, `fortigate`
+- `php`: `rce`, `session-hijack`, `unauthenticated`, `php`
+- `windows`: `eop`, `alpc`, `unauthenticated`, `windows`
+- `android`: `rce`, `kernel`, `unauthenticated`, `android`
+
+### How to use
+
+1. **Start ZAS:** `python zas_gui.py`
+2. **Select Exploit mode** (default)
+3. **Add targets** via URL or load `.txt` list
+4. **Search/filter modules** — new products appear under **Other**
+5. **Configure credentials** if required (most modules are unauthenticated)
+6. **▶ START** — modules execute and open shells in the **Shells** panel
+7. **Export reports** — HTML/CSV/SARIF/PDF available
+
+### Notes
+
+- **Honesty rule:** All new modules follow ZAS's `ok=True` = verified execution pattern
+- **Marker validation:** `validate_shell_response()` used consistently
+- **Jitter usage:** `zas_core.jitter()` used for evasion
+- **Session creation:** `create_session()` used for all network requests
+
+---
+
+## ZAS v5.3 — 2026-11-04
 
 ### Added — GHSA/NVD advisory preview
 
